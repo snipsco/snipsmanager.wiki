@@ -3,35 +3,36 @@ What is the Snipsfile?
 The Snipsfile is a plain text file allowing you to declaratively describe your assistant. It contains a reference to the Snips language models as created in the [Snips Console](https://console.snips.ai), to the skills to add and various settings such as logging info and language.
 
 ## Example
-assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
-locale: en_US
-logging: True
-microphone:
-  identifier: respeaker
-  params:
-    vendor_id: "2886"
-    product_id: "0007"
-default_location: Paris,fr
-tts:
-  service: snips
-mqtt_broker:
-  hostname: localhost
-  port: 9898
-skills:
-  - package_name: snipshue
-    pip: snipshue=0.1.6
-    params:
-      hostname: 192.168.163.96
-      username: XyWT7TlG3RkMAzbKRt4fWpHEo1TudukIgH2OKz79
-      light_ids: [1, 2, 3, 4, 5, 6]
-  - package_name: snipssmartercoffee
-    class_name: SnipsSmarterCoffee
-    pip: snipssmartercoffee
-    params:
-      hostname: 192.168.163.105
-    intents:
-    - intent: BrewCoffee
-action: "brew"
+
+    assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
+    locale: en_US
+    logging: True
+    microphone:
+      identifier: respeaker
+      params:
+        vendor_id: "2886"
+        product_id: "0007"
+    default_location: Paris,fr
+    tts:
+      service: snips
+    mqtt_broker:
+      hostname: localhost
+      port: 9898
+    skills:
+      - package_name: snipshue
+        pip: snipshue=0.1.6
+        params:
+          hostname: 192.168.163.96
+          username: XyWT7TlG3RkMAzbKRt4fWpHEo1TudukIgH2OKz79
+          light_ids: [1, 2, 3, 4, 5, 6]
+      - package_name: snipssmartercoffee
+        class_name: SnipsSmarterCoffee
+        pip: snipssmartercoffee
+        params:
+          hostname: 192.168.163.105
+        intents:
+        - intent: BrewCoffee
+          action: "brew"
 
 
 ## Details

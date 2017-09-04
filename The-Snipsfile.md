@@ -2,12 +2,51 @@ What is the Snipsfile?
 
 The Snipsfile is a plain text file allowing you to declaratively describe your assistant. It contains a reference to the Snips language models as created in the [Snips Console](https://console.snips.ai), to the skills to add and various settings such as logging info and language.
 
+## Example
+assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
+locale: en_US
+logging: True
+microphone:
+  identifier: respeaker
+  params:
+    vendor_id: "2886"
+    product_id: "0007"
+default_location: Paris,fr
+tts:
+  service: snips
+mqtt_broker:
+  hostname: localhost
+  port: 9898
+skills:
+  - package_name: snipshue
+    pip: snipshue=0.1.6
+    params:
+      hostname: 192.168.163.96
+      username: XyWT7TlG3RkMAzbKRt4fWpHEo1TudukIgH2OKz79
+      light_ids: [1, 2, 3, 4, 5, 6]
+  - package_name: snipssmartercoffee
+    class_name: SnipsSmarterCoffee
+    pip: snipssmartercoffee
+    params:
+      hostname: 192.168.163.105
+    intents:
+    - intent: BrewCoffee
+action: "brew"
+
+
+## Details
+
 The Snipsfile is written in [YAML](https://en.wikipedia.org/wiki/YAML) format and supports the following fields:
 * `assistant`: The URL of the assistant created in the [console](https://console.snips.ai). To get the URL, just go to the console, select the intent, and copy the URL of the "Download Assistant" yellow button.
 * `locale`: The language and country identifiers (RFC 3066) to localise the assistant. (eg. language, calendar representation, measurements units, etc.)
 * `logging`: A boolean to activate logging and debugging.
-* `default_location`: City and country
-* `microphone`: 
+* `default_location`: City and country.
+* `microphone`: Specifies the microphone connected to enable the auto configuration of the microphone.
+  * `identifier`: The identifier of the microphone, currently we support: `respeaker`, `jabra` and none for default configuration.
+  * `params`: Additional parameters used in the configuration
+* `tts`: Specifies the provider for the text-to-speech
+  * `service`: The name of the service, currently we support: `snips` and `google`.
+
 
 ## Example Snipsfiles
 

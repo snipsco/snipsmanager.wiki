@@ -47,7 +47,10 @@ The Snipsfile is written in [YAML](https://en.wikipedia.org/wiki/YAML) format an
   * `params`: Additional parameters used in the configuration
 * `tts`: Specifies the provider for the text-to-speech
   * `service`: The name of the service, currently we support: `snips` and `google`.
-
+* `mqtt_broker`: Specifies the mqtt broker
+  * `hostname`: The hostname of the message server
+  * `port`: The port of the message server
+* `skills`: Enables and configures all the skills
 
 ## Example Snipsfiles
 

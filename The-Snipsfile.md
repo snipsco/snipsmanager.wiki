@@ -1,44 +1,50 @@
-What is the Snipsfile?
+What is a Snipsfile?
 
-The Snipsfile is a plain text file allowing you to declaratively describe your assistant. It contains a reference to the Snips language models as created in the [Snips Console](https://console.snips.ai), to the skills to add and various settings such as logging info and language.
+The Snipsfile is a plain text file that declaratively describes your assistant. It contains a reference to the Snips assistant as created in the [Snips Console](https://console.snips.ai), and optionally as list of skills and various settings such as logging info and language.
 
-## Simple Snipsfile
+A Snipsfile can be very simple:
 
 ```yaml
-assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
-locale: en_US
+assistant_id: proj_01ap9812WUer9
+```
+
+A slightly more complex Snipsfile can look like this:
+
+```yaml
+assistant_id: proj_01ap9812WUer9
 logging: True
+default_location: Paris,fr
 microphone:
     identifier: respeaker
-    params:
-        vendor_id: "2886"
-        product_id: "0007"
-default_location: Paris,fr
-tts:
-    service: snips
-mqtt_broker:
-    hostname: localhost
-    port: 9898
 skills:
     - package_name: snipshue
-        pip: snipshue=0.1.6
-        params:
-            hostname: 192.168.163.96
-            username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
-            light_ids: [1, 2, 3, 4, 5, 6]
+      params:
+          hostname: 192.168.100.20
+          username: AzXYX391uurWWAzmMkff192Pwo
+          light_ids: [1, 2, 3, 4]
     - package_name: snipssmartercoffee
-        class_name: SnipsSmarterCoffee
-        pip: snipssmartercoffee
-        params:
-            hostname: 192.168.163.105
-        intents:
-        - intent: BrewCoffee
-            action: "brew"
 ```
 
 ## Details
 
-The Snipsfile is written in [YAML](https://en.wikipedia.org/wiki/YAML) format and supports the following fields:
+The Snipsfile adheres to [YAML syntax](https://en.wikipedia.org/wiki/YAML). Let us go through the various fields which are currently handled:
+
+```yaml
+assistant_id: proj_01ap9812WUer9
+```
+
+This field indicates the identifier of your assistant. To obtain it, head over the the [Snips Console](https://console.snips.ai), select your assistant, right click on the "Download Assistant" button and select "Copy Link Address". The address is of the form `https://console.snips.ai/api/assistants/proj_XYZ/download`, and the part starting with `proj_` corresponds to the identifier.
+
+```yaml
+logging: True
+```
+
+If logging is enabled, your will be able to inspect detailed logs of the skills server, either when running `snipsskills run` on your own, or as output of the systemd scripts used to start the skills server at boot. In the latter case, logs are accessed via the command:
+
+```sh
+$ sudo journalctl -u snipsskills.service
+```
+
 * `assistant`: The URL of the assistant created in the [console](https://console.snips.ai). To get the URL, just go to the console, select the intent, and copy the URL of the "Download Assistant" yellow button.
 * `locale`: The language and country identifiers (RFC 3066) to localise the assistant. (eg. language, calendar representation, measurements units, etc.)
 * `logging`: A boolean to activate logging and debugging.

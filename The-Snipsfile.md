@@ -85,6 +85,7 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
 
 ## Example Snipsfiles
 - Philips Hue skill
+
     skills:
       - package_name: snipshue
         class_name: SnipsHue

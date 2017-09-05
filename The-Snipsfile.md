@@ -52,6 +52,16 @@ The Snipsfile is written in [YAML](https://en.wikipedia.org/wiki/YAML) format an
   * `port`: The port of the message server
 * `skills`: Enables and configures all the skills
 
+## Skills
+Each skill is defined in a Snipsspec file that contains the specific configuration for each skill.
+* `package_name`: The name of the skill
+* `class_name`: The class handler of the skill
+* `pip`: The pip package containing the skill
+* `params`: Specific configuration parameters
+* `intents`: A list of intents  
+  * `intent`: The name of the intent
+  * `action`: The name of the function (handler) that is called when the intent is recognised
+
 ## Example Snipsfiles
 
 - Weather assistant

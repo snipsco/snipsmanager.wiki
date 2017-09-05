@@ -84,7 +84,7 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
 
 
 ## Example Snipsfiles
-
+- Philips Hue skill
     skills:
       - package_name: snipshue
         class_name: SnipsHue
@@ -99,13 +99,15 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
           - intent: ActivateLightColor
             action: "turn_on"
     
-    - Fake Weather assistant
+- Fake Weather assistant
+
         skills:
         - package_name: snipsfakeweather
           pip: snips-skill-fakeweather
           requires_tts: True
 
-    - Play music stored in the device
+- Play music stored in the device
+
         skills:
         - package_name: snipslocalmusic
           class_name: SnipsLocalMusic

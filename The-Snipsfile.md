@@ -13,7 +13,6 @@ A slightly more complex Snipsfile can look like this:
 ```yaml
 assistant_id: proj_01ap9812WUer9
 logging: True
-default_location: Paris,fr
 microphone:
     identifier: respeaker
 skills:
@@ -29,11 +28,15 @@ skills:
 
 The Snipsfile adheres to [YAML syntax](https://en.wikipedia.org/wiki/YAML). Let us go through the various fields which are currently handled:
 
+### `assistant_id`
+
 ```yaml
 assistant_id: proj_01ap9812WUer9
 ```
 
-This field indicates the identifier of your assistant. To obtain it, head over the the [Snips Console](https://console.snips.ai), select your assistant, right click on the "Download Assistant" button and select "Copy Link Address". The address is of the form `https://console.snips.ai/api/assistants/proj_XYZ/download`, and the part starting with `proj_` corresponds to the identifier.
+This field indicates the identifier of your assistant. To obtain it, head over the the [Snips Console](https://console.snips.ai), select your assistant, right click on the "Download Assistant" button and select "Copy Link Address". The address is of the form _https://console.snips.ai/api/assistants/proj_XYZ/download_, and the part starting with `proj_` corresponds to the identifier.
+
+### `logging`
 
 ```yaml
 logging: True
@@ -45,15 +48,47 @@ If logging is enabled, your will be able to inspect detailed logs of the skills 
 $ sudo journalctl -u snipsskills.service
 ```
 
-* `assistant`: The URL of the assistant created in the [console](https://console.snips.ai). To get the URL, just go to the console, select the intent, and copy the URL of the "Download Assistant" yellow button.
-* `locale`: The language and country identifiers (RFC 3066) to localise the assistant. (eg. language, calendar representation, measurements units, etc.)
-* `logging`: A boolean to activate logging and debugging.
-* `default_location`: City and country.
-* `microphone`: Specifies the microphone connected to enable the auto configuration of the microphone.
-  * `identifier`: The identifier of the microphone, currently we support: `respeaker`, `jabra` and none for default configuration.
-  * `params`: Additional parameters used in the configuration
-* `tts`: Specifies the provider for the text-to-speech
-  * `service`: The name of the service, currently we support: `snips` and `google`.
+### `microphone`
+
+This section provides information about your microphone setup. It will handle setting up the adequate `.asoundrc` configuration, and write udev rules if required. If using a generic plug-and-play microphone, this section is not needed. Here is an example section for a ReSpeaker microphone:
+
+```yaml
+microphone:
+    identifier: respeaker
+    params:
+        vendor_id: "2886"
+        product_id: "0007"
+```
+
+The `vendor_id` and `product_id` fields are specific to ReSpeaker, and are found using the `lsusb` command.
+
+In addition to the above ReSpeaker configuration, we support the Jabra microphone configuration:
+
+```yaml
+microphone:
+    identifier: jabra
+```
+
+More custom configurations will be added in the future.
+
+### `tts`
+
+This section specifies the text-to-speech service you want to use.
+
+```yaml
+tts:
+    service: snips
+```
+
+Currently, two values are supported:
+
+- `snips`: This is the in-house Snips TTS engine, based on Pico. It is on-device, so it does not require network connectivity.
+- `google`: This is Googles Cloud Speech TTS engine. It works in the cloud, and requires a network connection.
+
+### `mqtt_broker`
+
+
+
 * `mqtt_broker`: Specifies the mqtt broker
   * `hostname`: The hostname of the message server
   * `port`: The port of the message server

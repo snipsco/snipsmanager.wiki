@@ -4,36 +4,37 @@ The Snipsfile is a plain text file allowing you to declaratively describe your a
 
 ## Simple Snipsfile
 
-    assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
-    locale: en_US
-    logging: True
-    microphone:
-      identifier: respeaker
-      params:
+```yaml
+assistant: https://external-gateway.snips.ai/v1/registry/assistants/proj_9po3YAeBV/download?apiToken=BJWb0fIsC
+locale: en_US
+logging: True
+microphone:
+    identifier: respeaker
+    params:
         vendor_id: "2886"
         product_id: "0007"
-    default_location: Paris,fr
-    tts:
-      service: snips
-    mqtt_broker:
-      hostname: localhost
-      port: 9898
-    skills:
-      - package_name: snipshue
+default_location: Paris,fr
+tts:
+    service: snips
+mqtt_broker:
+    hostname: localhost
+    port: 9898
+skills:
+    - package_name: snipshue
         pip: snipshue=0.1.6
         params:
-          hostname: 192.168.163.96
-          username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
-          light_ids: [1, 2, 3, 4, 5, 6]
-      - package_name: snipssmartercoffee
+            hostname: 192.168.163.96
+            username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
+            light_ids: [1, 2, 3, 4, 5, 6]
+    - package_name: snipssmartercoffee
         class_name: SnipsSmarterCoffee
         pip: snipssmartercoffee
         params:
-          hostname: 192.168.163.105
+            hostname: 192.168.163.105
         intents:
         - intent: BrewCoffee
-          action: "brew"
-
+            action: "brew"
+```
 
 ## Details
 

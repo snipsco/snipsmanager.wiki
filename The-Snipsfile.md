@@ -62,6 +62,27 @@ Each skill is defined in a Snipsspec file that contains the specific configurati
   * `intent`: The name of the intent
   * `action`: The name of the function (handler) that is called when the intent is recognised
 
+## Snipsspec file
+The Snipsspec is a file contained in every skill that defines the behaviour and the parameters required for its proper functioning. Example:
+
+    package_name: snipshue
+    class_name: SnipsHue
+    description: Philips Hue skill for Snips
+    parameters: ["hostname", "username", "light_ids"]
+    intents:
+      - intent: DeactivateObject
+        action: "turn_off"
+      - intent: ActivateLightColor
+        action: >
+          {%
+          if intent.objectColor != None:
+            skill.set_color_name(intent.objectColor)
+          else:
+            skill.turn_on()
+          %}
+
+
+
 ## Example Snipsfiles
 
 - Weather assistant

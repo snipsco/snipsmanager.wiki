@@ -63,7 +63,7 @@ Each skill is defined in a Snipsspec file that contains the specific configurati
   * `action`: The name of the function (handler) that is called when the intent is recognised
 
 ## Snipsspec file
-The Snipsspec is a file contained in every skill that defines the behaviour and the parameters required for its proper functioning. Example:
+The Snipsspec is a file contained in every skill that defines the behaviour and the parameters required for its proper functioning. Example (Philips Hue Snipsspec):
 
     package_name: snipshue
     class_name: SnipsHue
@@ -87,7 +87,7 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
 
 - Philips Hue skill
 
-    skills:
+      skills:
       - package_name: snipshue
         class_name: SnipsHue
         pip: snipshue=0.1.2

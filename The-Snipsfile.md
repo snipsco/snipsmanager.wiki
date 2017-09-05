@@ -23,7 +23,7 @@ The Snipsfile is a plain text file allowing you to declaratively describe your a
         pip: snipshue=0.1.6
         params:
           hostname: 192.168.163.96
-          username: XyWT7TlG3RkMAzbKRt4fWpHEo1TudukIgH2OKz79
+          username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
           light_ids: [1, 2, 3, 4, 5, 6]
       - package_name: snipssmartercoffee
         class_name: SnipsSmarterCoffee
@@ -85,5 +85,37 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
 
 ## Example Snipsfiles
 
-- Weather assistant
-- Home entertainment
+skills:
+  - package_name: snipshue
+    class_name: SnipsHue
+    pip: snipshue=0.1.2
+    params:
+      hostname: 192.168.163.96
+      username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
+      light_ids: [1, 2, 3, 4]
+    intents:
+      - intent: DeactivateObject
+        action: "turn_off"
+      - intent: ActivateLightColor
+        action: "turn_on"
+
+- Fake Weather assistant
+    skills:
+    - package_name: snipsfakeweather
+      pip: snips-skill-fakeweather
+      requires_tts: True
+
+- Play music stored in the device
+    skills:
+    - package_name: snipslocalmusic
+      class_name: SnipsLocalMusic
+      pip: snipslocalmusic
+      intents:
+      - intent: PlayMusicCreativeWorkIntent
+        action: "play"
+      - intent: StopMusicCreativeWorkIntent
+        action: "stop"
+      - intent: SuspendMusicCreativeWorkIntent
+        action: "pause"
+      - intent: ResumeMusicCreativeWorkIntent
+        action: "resume"

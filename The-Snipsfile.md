@@ -1,4 +1,4 @@
-What is a Snipsfile?
+## What is a Snipsfile?
 
 The Snipsfile is a plain text file that declaratively describes your assistant. It contains a reference to the Snips assistant as created in the [Snips Console](https://console.snips.ai), and optionally as list of skills and various settings such as logging info and language.
 
@@ -24,7 +24,7 @@ skills:
     - package_name: snipssmartercoffee
 ```
 
-## Details
+## Supported fields
 
 The Snipsfile adheres to [YAML syntax](https://en.wikipedia.org/wiki/YAML). Let us go through the various fields which are currently handled:
 
@@ -87,12 +87,44 @@ Currently, two values are supported:
 
 ### `mqtt_broker`
 
+By default, the Snips SDK launches an MQTT broker locally, listening on port 9898. You may optionally tell the SDK to use another MQTT broker, in which case you would want to also change the skills service to point to that broker. This is done as follows:
 
+```yaml
+mqtt_broker:
+    hostname: 192.168.1.22
+    port: 1883
+```
 
-* `mqtt_broker`: Specifies the mqtt broker
-  * `hostname`: The hostname of the message server
-  * `port`: The port of the message server
-* `skills`: Enables and configures all the skills
+Here, `hostname` can either be an IP address or a hostname.
+
+### `skills`
+
+You may want your assistant to react in specific ways upon receiving an intent from the Snips SDK. This is done by binding skills to intents as follows:
+
+```yaml
+skills:
+    - package_name: snipshue
+        pip: snipshue=0.1.6
+        params:
+            hostname: 192.168.163.96
+            username: CMMlKq4SjrHa8lpnrMxoFmMG2B1Ewvl3
+            light_ids: [1, 2, 3, 4]
+    - package_name: snipssmartercoffee
+        class_name: SnipsSmarterCoffee
+        pip: snipssmartercoffee
+        params:
+            hostname: 192.168.163.105
+    - package_name: snipsfakeweather
+        pip: snips-skill-fakeweather
+        requires_tts: True
+```
+
+Let's dive deeper into how skills are handled in the Snipsfile.
+
+## Skills
+
+Skills are functions which are executed after an intent is detected. For instance, if trained to do so, your assistant may react to the utterance "Turn on the lights" and detect, say, a `LightsOn` intent. In the Snipsfile, you can tell your assistant to react to this intent by binding it to a skill which actually turns on the lights (e.g. with the Philips Hue API). In its simplest form, this is done as follows:
+
 
 ## Skills
 Each skill is defined in a Snipsspec file that contains the specific configuration for each skill.

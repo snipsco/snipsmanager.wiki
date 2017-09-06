@@ -77,7 +77,7 @@ microphone:
     identifier: jabra
 ```
 
-More custom configurations will be added in the future.
+More custom configurations will be added in the future. You can find help on setting up various microphones on the [Microphone Setup Wiki](https://github.com/snipsco/snipsskills/wiki/Microphone-Setup).
 
 ### `tts`
 
@@ -111,15 +111,12 @@ You may want your assistant to react in specific ways upon receiving an intent f
 
 ```yaml
 skills:
-    - package_name: snipshue
-        pip: snipshue=0.1.6
+    - id: snipshue
         params:
-            hostname: 192.168.163.96
-            username: CMMlKq4SjrHa8lpnrMxoFmMG2B1Ewvl3
+            hostname: 192.168.1.226
+            username: iUELXTFaQXPiXRixOXaz36IeJeX3mjkZ
             light_ids: [1, 2, 3, 4]
-    - package_name: snipssmartercoffee
-        class_name: SnipsSmarterCoffee
-        pip: snipssmartercoffee
+    - id: snipssmartercoffee
         params:
             hostname: 192.168.163.105
     - package_name: snipsfakeweather
@@ -135,40 +132,85 @@ Skills are functions which are executed after an intent is detected. For instanc
 
 ```yaml
 skills:
-    - package_name: snipshue
+    - id: snipshue
+        params:
+            hostname: 192.168.1.226
+            username: iUELXTFaQXPiXRixOXaz36IeJeX3mjkZ
+            light_ids: [1, 2, 3, 4]
+    - id: snipssmartercoffee
+        params:
+            hostname: 192.168.151.96
 ```
-<!-- 
-## Skills
-Each skill is defined in a Snipsspec file that contains the specific configuration for each skill.
-* `package_name`: The name of the skill
-* `class_name`: The class handler of the skill
-* `pip`: The pip package containing the skill
-* `params`: Specific configuration parameters
-* `intents`: A list of intents  
-  * `intent`: The name of the intent
-  * `action`: The name of the function (handler) that is called when the intent is recognised
 
-## Snipsspec file
-The Snipsspec is a file contained in every skill that defines the behaviour and the parameters required for its proper functioning. Example (Philips Hue Snipsspec):
+This tells the Skills Manager to fetch two skills, `snipshue` and `snipssmartercoffee`, and set them up with various parameters, such as the IP address of the Philips Hue Bridge and Smarter Coffee machine.
 
-    package_name: snipshue
-    class_name: SnipsHue
-    description: Philips Hue skill for Snips
-    parameters: ["hostname", "username", "light_ids"]
-    intents:
-      - intent: DeactivateObject
-        action: "turn_off"
-      - intent: ActivateLightColor
-        action: >
-          {%
-          if intent.objectColor != None:
-            skill.set_color_name(intent.objectColor)
-          else:
-            skill.turn_on()
-          %}
+### Skill location
 
- -->
+You may specify the location of the skill using either `id` or `url`:
+
+```yaml
+skills:
+    - id: snipshue
+    - url: https://github.com/snipsco/snips-skill-smarter-coffee
+```
+
+In the first case, the skill is referenced by identified, corresponding to one listed in the [Official Skills Registry](https://github.com/snipsco/snips-skills-registry). If you want to have your skill listed there, you are welcome to (submit a Pull Request)[https://github.com/snipsco/snips-skills-registry/pulls]. In the latter case, an explicit url of the Python package is provided.
+
+### Providing skills parameters
+
+Each skill may require some custom set up. For instance, the Philips Hue skill requires the hostname of the Philips Hue Bridge, the username, as well as a list of light IDs. This is specified in the `params` section:
+
+```yaml
+skills:
+    - id: snipshue
+        params:
+            hostname: 192.168.1.226
+            username: iUELXTFaQXPiXRixOXaz36IeJeX3mjkZ
+            light_ids: [1, 2, 3, 4]
+```
+
+### Explicit bindings with intents
+
+In the above examples, the skills are set up to react to specific intents, via a custom [Snipsspec file](https://github.com/snipsco/snips-skill-hue/blob/master/Snipsspec) proper to each skill. This means that, upon receiving an intent from the Snips SDK, a certain skill may be triggered automatically. For instance, the `snipshue` skill automatically reacts to the `ActivateLightColor` intent provided in the Snips IoT bundle available in the console.
+
+#### Triggering simple skill functions
+
+However, your assistant might not include this bundle, and have alternative intents for changing the light color. In this case, we can explicitly specify which intents a skill should react to, and how. In the above example, let's say we want to turn on the lights when receiving a custom intent named `LightsOn`. This is done by adding an `intents` section in the `snipshue` skill, providing the name of the intent, and the action to execute. For instance:
+
+```yaml
+skills:
+    - id: snipshue
+        intents:
+        - intent: LightsOn
+            action: "turn_on"
+```
+
+Here, upon receiving a `LightsOn` intent, it will call the [`turn_on()`](https://github.com/snipsco/snips-skill-hue/blob/master/snipshue/snipshue.py) function of the skill.
+
+#### Complex bindings
+
+Now suppose we want to add more conditionals on a certain intent. For instance, I may have a `SetLightColor` intent which set the Hue to a certain color, or just turns on the lights if no color slot is included in the intent. This is done using a YAML code block, starting the `action` field with a `>` sign, and providing Python code inside a block delimited by `{%` and `%}`:
+
+```yaml
+skills:
+    - id: snipshue
+        intents:
+        - intent: SetLightColor
+            action: >
+                {%
+                if intent.objectColor != None:
+                  skill.set_color_name(intent.objectColor)
+                else:
+                  skill.turn_on()
+                %}
+```
+
+Here, the names `intent` and `skills` are reserved. The `intent` variable corresponds to the intent received from the SDK. We may use it to test various conditions, and react accordingly. The `skill` variable corresponds to the actual skill instance, and we may explicitly call functions from its API.
+
+#### Default behaviours in `Snipsspec`
+
+As mentioned above, skills can automatically react to certain intents, so that we don't have to provide everything explicitly in the Snipsfile. For more information on how to provide default behaviours to your skills, see the [Snipsspec Wiki](https://github.com/snipsco/snipsskills/wiki/Snipsspec).
 
 ## Example Snipsfiles
 
-We've compiled a list of sample Snipsfiles on the [Examples WIKI](https://github.com/snipsco/snipsskills/wiki/Examples).
+We've compiled a list of sample Snipsfiles on the [Examples Wiki](https://github.com/snipsco/snipsskills/wiki/Examples).

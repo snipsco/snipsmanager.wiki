@@ -44,6 +44,13 @@ assistant_file: path/to/assistant.zip
 
 Instead of fetching an assistant from the Snips Console, using the `assistant_id` field as described above, you can specify a local file instead using the `assistant_file` field. The file in question is obtained in the Snips Console via the "Download Assistant" button. You may then manually copy this file to your device. The path may either be full (e.g. `/etc/snips/assistant.zip`), or relative to the location of the Snipsfile (e.g. `my_tv_assistant.zip`).
 
+### `assistant_url`
+```yaml
+assistant_url: https://example.com/my_assistant.zip
+```
+
+This field specifies a URL that points to an assistant stored in a server. This method allows everyone to create an assistant using the Console and upload it to a different server (Amazon S3, Dropbox, etc) to share it among other users. The file must be publicly available as direct download.
+
 ### `logging`
 
 ```yaml

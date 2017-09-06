@@ -36,6 +36,14 @@ assistant_id: proj_01ap9812WUer9
 
 This field indicates the identifier of your assistant. To obtain it, head over the the [Snips Console](https://console.snips.ai), select your assistant, right click on the "Download Assistant" button and select "Copy Link Address". The address is of the form _https://console.snips.ai/api/assistants/proj_XYZ/download_, and the part starting with `proj_` corresponds to the identifier.
 
+### `assistant_file`
+
+```yaml
+assistant_file: path/to/assistant.zip
+```
+
+Instead of fetching an assistant from the Snips Console, using the `assistant_id` field as described above, you can specify a local file instead using the `assistant_file` field. The file in question is obtained in the Snips Console via the "Download Assistant" button. You may then manually copy this file to your device. The path may either be full (e.g. `/etc/snips/assistant.zip`), or relative to the location of the Snipsfile (e.g. `my_tv_assistant.zip`).
+
 ### `logging`
 
 ```yaml
@@ -123,9 +131,13 @@ Let's dive deeper into how skills are handled in the Snipsfile.
 
 ## Skills
 
-Skills are functions which are executed after an intent is detected. For instance, if trained to do so, your assistant may react to the utterance "Turn on the lights" and detect, say, a `LightsOn` intent. In the Snipsfile, you can tell your assistant to react to this intent by binding it to a skill which actually turns on the lights (e.g. with the Philips Hue API). In its simplest form, this is done as follows:
+Skills are functions which are executed after an intent is detected. For instance, if trained to do so, your assistant may react to the utterance *"Turn on the lights"* and detect, say, a `LightsOn` intent. In the Snipsfile, you can tell your assistant to react to this intent by binding it to a skill which actually turns on the lights (e.g. with the Philips Hue API). In its simplest form, this is done as follows:
 
-
+```yaml
+skills:
+    - package_name: snipshue
+```
+<!-- 
 ## Skills
 Each skill is defined in a Snipsspec file that contains the specific configuration for each skill.
 * `package_name`: The name of the skill
@@ -155,45 +167,8 @@ The Snipsspec is a file contained in every skill that defines the behaviour and 
             skill.turn_on()
           %}
 
-
+ -->
 
 ## Example Snipsfiles
 
-- Philips Hue skill
-
-      skills:
-      - package_name: snipshue
-        class_name: SnipsHue
-        pip: snipshue=0.1.2
-        params:
-          hostname: 192.168.163.96
-          username: XyWT7TlG3RkMAzbKRt4fWpHEo1Tudu
-          light_ids: [1, 2, 3, 4]
-        intents:
-          - intent: DeactivateObject
-            action: "turn_off"
-          - intent: ActivateLightColor
-            action: "turn_on"
-    
-- Fake Weather assistant
-
-        skills:
-        - package_name: snipsfakeweather
-          pip: snips-skill-fakeweather
-          requires_tts: True
-
-- Play music stored in the device
-
-        skills:
-        - package_name: snipslocalmusic
-          class_name: SnipsLocalMusic
-          pip: snipslocalmusic
-          intents:
-          - intent: PlayMusicCreativeWorkIntent
-            action: "play"
-          - intent: StopMusicCreativeWorkIntent
-            action: "stop"
-          - intent: SuspendMusicCreativeWorkIntent
-            action: "pause"
-          - intent: ResumeMusicCreativeWorkIntent
-            action: "resume"
+We've compiled a list of sample Snipsfiles on the [Examples WIKI](https://github.com/snipsco/snipsskills/wiki/Examples).

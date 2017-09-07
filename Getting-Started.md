@@ -1,0 +1,1 @@
+In this Getting Started Guide, we will build a complete weather assistant from scratch, using the [Snips Voice Platform](https://www.snips.ai) as well as the [Snips Skills Manager](https://github.com/snipsco/snipsskills) for handling intents and executing skills.

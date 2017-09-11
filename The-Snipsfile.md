@@ -218,6 +218,6 @@ Here, the names `intent` and `skills` are reserved. The `intent` variable corres
 
 As mentioned above, skills can automatically react to certain intents, so that we don't have to provide everything explicitly in the Snipsfile. For more information on how to provide default behaviours to your skills, see the [Snipsspec Wiki](https://github.com/snipsco/snipsskills/wiki/Creating-Skills#the-snipsspec-file).
 
-## Example Snipsfiles
+## Examples
 
 We've compiled a list of sample Snipsfiles on the [Examples Wiki](https://github.com/snipsco/snipsskills/wiki/Examples).

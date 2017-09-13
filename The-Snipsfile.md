@@ -15,6 +15,9 @@ assistant_id: proj_01ap9812WUer9
 logging: True
 microphone:
     identifier: respeaker
+    params:
+        vendor_id: "2886"
+        product_id: "0007"
 skills:
     - package_name: snipshue
       params:

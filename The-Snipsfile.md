@@ -136,8 +136,8 @@ skills:
         params:
             hostname: 192.168.163.105
     - package_name: snipsfakeweather
-        pip: snips-skill-fakeweather
-        requires_tts: True
+      pip: snips-skill-fakeweather
+      requires_tts: True
 ```
 
 Let's dive deeper into how skills are handled in the Snipsfile.

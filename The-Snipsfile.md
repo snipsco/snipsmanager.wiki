@@ -87,6 +87,12 @@ microphone:
     identifier: jabra
 ```
 
+In case you have a specific configuration and you do not want `snipsskills` to modify it, just add the following variable to the Snipsfile.
+
+```yaml
+modify_asoundrc: False
+```
+
 More custom configurations will be added in the future. You can find help on setting up various microphones on the [Microphone Setup Wiki](https://github.com/snipsco/snipsskills/wiki/Microphone-Setup).
 
 ### `tts`

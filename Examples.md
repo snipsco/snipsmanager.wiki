@@ -1,1 +1,0 @@
-With the Snips Skills Manager, assistants are entirely specified in a single file, [the Snipsfile](https://github.com/snipsco/snipsskills/wiki/The-Snipsfile).

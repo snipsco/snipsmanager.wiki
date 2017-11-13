@@ -1,3 +1,10 @@
+---
+layout: article
+title:  "The Snipsfile"
+permalink: /articles/snipsfile/
+toc: Overview|Conventions|Pointing to an assistant|Hardware setup|Text-to-Speech|External MQTT brokers|Skills
+---
+
 A Snipsfile is a plain text file for declaratively describing your assistant. You can use a Snipsfile to declare the location of an assistant, the skills to install, your microphone and speaker models, the location of an external MQTT broker, and more.
 
 ## Overview
@@ -33,10 +40,10 @@ skills:
       intents:
           - intent: GetSum
             action: |
-              {% raw %}{%{% endraw %}
+              {%
               sum = int(intent.firstTerm) + int(intent.secondTerm)
               tts_service.speak(str(sum))
-              {% raw %}%}{% endraw %}
+              %}
 ```
 
 ## Conventions
@@ -164,15 +171,15 @@ skills:
         action: "turn_on"
       - intent: SetLightColor
         action: |
-          {% raw %}{%{% endraw %}
+          {%
           if intent.objectColor != None:
             skill.set_color_name(intent.objectColor)
           else:
             tts_service.speak("You did not provide a color")
-          {% raw %}%}{% endraw %}
+          %}
 ```
 
-Here, you are telling Snips to call the skill's `turn_on()` function when receving a `LightsOn` intent. The second item, slightly more complex, adds logic to the handler. In such as block, delimited by the `{% raw %}{%{% endraw %}` and `{% raw %}%}{% endraw %}` symbols, you may call any code (current example being Python). There are three object you have access to:
+Here, you are telling Snips to call the skill's `turn_on()` function when receving a `LightsOn` intent. The second item, slightly more complex, adds logic to the handler. In such as block, delimited by the `{%` and `%}` symbols, you may call any code (current example being Python). There are three object you have access to:
 
 - `intent` is an instance of the intent that was received, and which gives you access to further information such as its slot values
 - `skill` is an instance of the skill, upon which you can call any public functions
@@ -188,10 +195,10 @@ skills:
     intents:
       - intent: GetSum
         action: |
-          {% raw %}{%{% endraw %}
+          {%
           sum = int(intent.firstTerm) + int(intent.secondTerm)
           tts_service.speak(str(sum))
-          {% raw %}%}{% endraw %}
+          %}
 ```
 
 If you want to create your own, complex skills with default behaviours, check out the [Creating A Skill]({{ site.baseurl }}/articles/creating-a-skill) article.

@@ -1,10 +1,3 @@
----
-layout: article
-title:  "The Snipsfile"
-permalink: /articles/snipsfile/
-toc: Overview|Conventions|Pointing to an assistant|Hardware setup|Text-to-Speech|External MQTT brokers|Skills
----
-
 A Snipsfile is a plain text file for declaratively describing your assistant. You can use a Snipsfile to declare the location of an assistant, the skills to install, your microphone and speaker models, the location of an external MQTT broker, and more.
 
 ## Overview

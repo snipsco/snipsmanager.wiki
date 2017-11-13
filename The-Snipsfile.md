@@ -67,7 +67,7 @@ assistant_id: proj_XYZ
 
 ## Hardware setup
 
-A Snipsfile can also be used to easily set up your hardware configuration, such as the microphone and speaker you are using. Sam will automatically install drivers and generate configuraiton files for known models.
+A Snipsfile can also be used to easily set up your hardware configuration, such as the microphone and speaker you are using. The Snips Manager will automatically install drivers and generate configuraiton files for known models.
 
 ### Microphone
 
@@ -80,8 +80,6 @@ microphone:
         vendor_id: "2886"
         product_id: "0007"
 ```
-
-Note that this section will be generated on your behalf if you use the `sam setup microphone` command.
 
 For most microphones, no configuration is needed as they will work off-the-shelf. Currently, the following special microphones are supported:
 

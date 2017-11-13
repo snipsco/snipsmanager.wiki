@@ -11,7 +11,7 @@ assistant_file: my_assistant.zip
 A slightly more complex Snipsfile can look like this:
 
 ```yaml
-assistant_id: proj_01ap9812WUer9
+assistant_id: proj_XYZ
 tts:
     service: snips
 microphone:
@@ -20,13 +20,13 @@ microphone:
         vendor_id: "2886"
         product_id: "0007"
 mqtt_broker:
-    hostname: 192.168.1.22
-    port: 1883
+    hostname: <CUSTOM_MQTT_HOSTNAME>
+    port: <CUSTOM_MQTT_PORT>
 skills:
     - package_name: snipshue
       params:
-          hostname: 192.168.100.20
-          username: AzXYX391uurWWAzmMkff192Pwo
+          hostname: <PHILIPS_HUE_HOSTNAME>
+          username: <PHILIPS_HUE_USERNAME>
           light_ids: [1, 2, 3, 4]
     - package_name: snipssmartercoffee
     - name: calculator

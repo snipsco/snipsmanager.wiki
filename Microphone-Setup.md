@@ -6,17 +6,37 @@ It has a small, convenient size factor, and as a bonus, it features a led rin. F
 
 ## Automatic setup using the Snipsfile
 
-Sam allows your to easily set up a microphone via a command-line wizard. Simply run:
+First, obtain the device vendor ID and product ID using the `lsusb` command:
 
 ```sh
-$ sam setup microphone respeaker7
+$ lsusb
+Bus 001 Device 005: ID 2886:0007
+...
 ```
 
-which will guide you through the set up. It will also set up the required drivers for having leds working.
+The last two colon-separated numbers, `2886` and `0007` correspond to the vendor and product IDs.
+
+Then add the following section to your Snipsfile:
+
+```yaml
+microphone:
+    identifier: respeaker
+    params:
+        vendorId: <VENDOR_ID>
+        productId: <PRODUCT_ID>
+```
+
+Now run:
+
+```sh
+$ sudo snipsmanager install
+```
+
+and your ReSpeaker microphone and leds will be ready to use.
 
 ## Manual microphone setup
 
-First, check that the Jabra is correctly detected as a recording device:
+First, check that the ReSpeaker is correctly detected as a recording device:
 
 ```sh
 $ arecord -l
@@ -95,17 +115,24 @@ The [Jabra Speak Series](https://www.jabra.fr/business/speakerphones/jabra-speak
 
 If you only wish to use the Jabra as a microphone, and leave the Raspberry Pi's default jack for audio output, you do not need to do anything. If you wish to use the Jabra as a speaker, you need to update your Alsa configuration. This can be done simply by editing your `/etc/asound.conf` file, or automatically using Sam.
 
-# Automatic setup using the Snipsfile
+## Automatic setup using the Snipsfile
 
-Sam allows your to easily set up a microphone via a command-line wizard. Simply run:
+Simply add the following section to your Snipsfile:
 
-```sh
-$ sam setup microphone jabra
+```yaml
+microphone:
+    identifier: jabra
 ```
 
-to set up the microphone. It will propose you to also set it up as a speaker.
+Now run:
 
-# Manual setup
+```sh
+$ sudo snipsmanager install
+```
+
+and your Jabra microphone and speaker will be ready to use.
+
+## Manual setup
 
 First, check that the Jabra is correctly detected as a playback and recording device:
 

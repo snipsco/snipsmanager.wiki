@@ -26,7 +26,7 @@ microphone:
         productId: <PRODUCT_ID>
 ```
 
-replacing `<VENDORI_ID>` and `<PRODUCT_ID>` with the appropriate values. Now run:
+replacing `<VENDOR_ID>` and `<PRODUCT_ID>` with the appropriate values. Now run:
 
 ```sh
 $ sudo snipsmanager install

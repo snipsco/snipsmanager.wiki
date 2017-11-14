@@ -16,7 +16,7 @@ pcm.!default {
 }
 ```
 
-If using a Snipsfile, this will be automatically generated.
+If using a Snipsfile, this configuration will be automatically generated on your behalf.
 
 # ReSpeaker 7-Mic Array
 

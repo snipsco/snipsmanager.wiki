@@ -22,8 +22,8 @@ Then add the following section to your Snipsfile:
 microphone:
     identifier: respeaker
     params:
-        vendorId: <VENDOR_ID>
-        productId: <PRODUCT_ID>
+        vendor_id: <VENDOR_ID>
+        product_id: <PRODUCT_ID>
 ```
 
 replacing `<VENDOR_ID>` and `<PRODUCT_ID>` with the appropriate values. Now run:

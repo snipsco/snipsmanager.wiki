@@ -37,11 +37,11 @@ Head to the [Snips console](https://console.snips.ai) and open your Sonos assist
 
 
 
-Click Yes, Fork in the dialog box that opens. You can now copy intents and start editing them. Let us start with the `playArtist` intent. Click on the copy icon next to the trash one, as shown on the picture below.
+Click `Yes, Fork` in the dialog box that opens. You can now copy intents and start editing them. Let us start with the `playArtist` intent. Click on the copy icon next to the trash one, as shown on the picture below.
 
 ![492177B4-782D-4FCA-A77B-182A0CEFC9FB](images/492177B4-782D-4FCA-A77B-182A0CEFC9FB.png)
 
-Once you have done that, you will be able to access the detail of the intent. Open by clicking on it (it may have moved to the bottem of the intents list). You should get to the following screen
+Once you have done that, you will be able to access the detail of the intent. Open by clicking on it (it may have moved to the bottom of the intents list). You should get to the following screen
 
 ![001F7DF2-1EA2-4820-AC4D-630A6E634B68](images/001F7DF2-1EA2-4820-AC4D-630A6E634B68.png)
 

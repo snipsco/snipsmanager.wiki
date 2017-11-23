@@ -7,12 +7,16 @@ This tutorial extends this [Medium post](https://medium.com/@alaa.saade/building
 We call the piece of code that does an action based on the output of the Snips voice platform a `skill`. The skill that handles the interaction between Snips and both Spotify and Sonos is available in this [repo](https://github.com/snipsco/snips-skill-sonos). In order to clone it locally, issue the following commands in a terminal on your computer (there is no need to do this on a raspberry pi)
 ```
 git clone git@github.com:snipsco/snips-skill-sonos.git
+
 ```
-Then, install the required packages for the skill to work. Do it preferably in a virtual environment:
+Preferably, create a virtual environment in the repository (optional):
 ```
 cd snips-skill-sonos
-virtualenv venv (optional)
-source venv/bin/activate (optional)
+virtualenv venv
+source venv/bin/activate
+```
+Finally, install the required packages
+```
 pip install .
 ```
 

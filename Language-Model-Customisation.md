@@ -10,9 +10,9 @@ git clone git@github.com:snipsco/snips-skill-sonos.git
 ```
 Then, install the required packages for the skill to work. Do it preferably in a virtual environment:
 ```
-virtualenv venv
-source venv/bin/activate
 cd snips-skill-sonos
+virtualenv venv (optional)
+source venv/bin/activate (optional)
 pip install .
 ```
 

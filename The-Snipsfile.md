@@ -34,8 +34,8 @@ skills:
           - intent: GetSum
             action: |
               {%
-              sum = int(intent.firstTerm) + int(intent.secondTerm)
-              tts_service.speak(str(sum))
+              sum = int(snips.intent.firstTerm) + int(snips.intent.secondTerm)
+              snips.tts_service.speak(str(sum))
               %}
 ```
 
@@ -163,10 +163,10 @@ skills:
       - intent: SetLightColor
         action: |
           {%
-          if intent.objectColor != None:
-            skill.set_color_name(intent.objectColor)
+          if snips.intent.objectColor != None:
+            snips.skill.set_color_name(snips.intent.objectColor)
           else:
-            tts_service.speak("You did not provide a color")
+            snips.tts_service.speak("You did not provide a color")
           %}
 ```
 
@@ -187,8 +187,8 @@ skills:
       - intent: GetSum
         action: |
           {%
-          sum = int(intent.firstTerm) + int(intent.secondTerm)
-          tts_service.speak(str(sum))
+          sum = int(snips.intent.firstTerm) + int(snips.intent.secondTerm)
+          snips.tts_service.speak(str(sum))
           %}
 ```
 

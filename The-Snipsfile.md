@@ -35,7 +35,7 @@ skills:
             action: |
               {%
               sum = int(snips.intent.firstTerm) + int(snips.intent.secondTerm)
-              snips.tts_service.speak(str(sum))
+              snips.dialogue.speak(str(sum))
               %}
 ```
 
@@ -166,7 +166,7 @@ skills:
           if snips.intent.objectColor != None:
             snips.skill.set_color_name(snips.intent.objectColor)
           else:
-            snips.tts_service.speak("You did not provide a color")
+            snips.dialogue.speak("You did not provide a color")
           %}
 ```
 
@@ -174,11 +174,11 @@ Here, you are telling Snips to call the skill's `turn_on()` function when recevi
 
 - `intent` is an instance of the intent that was received, and which gives you access to further information such as its slot values
 - `skill` is an instance of the skill, upon which you can call any public functions
-- `tts_service` is a helper giving you access to TTS, via the `speak()` method
+- `dialogue` is a helper giving you access to the [dialogue manager](https://github.com/snipsco/snips-platform-documentation/wiki/5.-Build-rich-interactions), via the `speak()` method
 
 ### Plain code blocks
 
-You do not need to point to an external skill. In fact, your may entirely remove a reference to a skill, and just provide a code block to be executed when an intent is detected. In this case, only the `intent` and `tts_services` instances will be accessible. For instance, a simple skill to say the sum of two numbers can look as follows:
+You do not need to point to an external skill. In fact, your may entirely remove a reference to a skill, and just provide a code block to be executed when an intent is detected. In this case, only the `intent` and `dialogue` instances will be accessible. For instance, a simple skill to say the sum of two numbers can look as follows:
 
 ```yaml
 skills:
@@ -188,7 +188,7 @@ skills:
         action: |
           {%
           sum = int(snips.intent.firstTerm) + int(snips.intent.secondTerm)
-          snips.tts_service.speak(str(sum))
+          snips.dialogue.speak(str(sum))
           %}
 ```
 

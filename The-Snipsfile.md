@@ -192,4 +192,5 @@ skills:
           %}
 ```
 
-If you want to create your own, complex skills with default behaviours, check out the [Creating A Skill]({{ site.baseurl }}/articles/creating-a-skill) article.
+If you want to create your own, you can start by looking at the multiple skills on the [Snips organization](https://github.com/snipsco) or the ones developed by the community on [Awesome Snips](https://github.com/snipsco/awesome-snips). You can also take a look at the [snips-skill-skeleton](https://github.com/snipsco/snips-skill-skeleton) to have a good point of reference when building your skill. 
+We also have a [simple skill creation tutorial](https://snipsco.github.io/sam/tutorials/calculator/#creating-the-skill) but we will soon release detail tutorials for you to learn how to build more complex skills.   
